@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.ba-site/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Local development artefacts not relevant to the submission
+.claude/
+CLAUDE.md
+PROJECTIDEA.md

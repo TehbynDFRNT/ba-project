@@ -1,0 +1,51 @@
+---
+/*
+  Minimal page shell for a buildaustralia.com project submission.
+
+  The live site puts a sticky header + footer around this; we skip them
+  because BA re-adds them at submission time. Our job is just the <main>
+  canvas they wrap around the project, so what you see in dev is exactly
+  what the BA team will drop into their Astro page.
+
+  Reference: https://buildaustralia.com/projects/what-can-australia-build
+    <main class="flex-1">
+      <div class="min-h-screen bg-mist">
+        <h1 class="sr-only">{title}</h1>
+        <astro-island client:only="react" component-export="{Name}Canvas" />
+      </div>
+    </main>
+*/
+
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@100..800&display=swap"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col bg-mist text-bark">
+    <main class="flex-1">
+      <div class="min-h-screen bg-mist">
+        <h1 class="sr-only">{title}</h1>
+        <slot />
+      </div>
+    </main>
+  </body>
+</html>

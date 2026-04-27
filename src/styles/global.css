@@ -1,0 +1,172 @@
+/* =============================================================================
+   buildaustralia.com brand system — tokens, fonts, utilities.
+   Values reverse-engineered from the live site's _astro/about.*.css bundle.
+   Inside the project island, prefer these tokens so your submission ports
+   cleanly into their repo.
+   ============================================================================= */
+
+@import "tailwindcss";
+
+/* -------- Fonts -----------------------------------------------------------
+   RJ Afilador + RJ Schema load directly from buildaustralia.com (CORS-open,
+   pixel-exact). Before submitting, vendor these into /public/fonts and
+   point @font-face at the local paths so the build is self-contained.
+   Martian Mono is loaded via <link> in ProjectLayout.astro — Tailwind v4's
+   @import inlining pushes any CSS @import below other rules, which trips
+   PostCSS, so the <link> path is the clean workaround.
+   ------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "RJ Afilador";
+  src: url("https://buildaustralia.com/fonts/RJAfiladorBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RJ Schema";
+  src: url("https://buildaustralia.com/fonts/RJSchemaVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------- Theme tokens — mirror the live --color-* and --font-* --------- */
+
+@theme {
+  --color-bark: #463c2e;
+  --color-mist: #f8f6e8;
+  --color-sand: #e4decc;
+  --color-khaki: #c3be92;
+  --color-coast: #417ce5;
+  --color-clay: #f45141;
+  --color-bush: #ada446;
+  --color-gumleaf: #68d34d;
+
+  --font-heading: "RJ Afilador", sans-serif;
+  --font-sans: "RJ Schema", serif;
+  --font-mono: "Martian Mono", monospace;
+
+  /* Container edge insets used by .grid-lines. Desktop breakpoint matches Tailwind's lg: (1024px). */
+  --edge: 20px;
+  --edge-mobile: 10px;
+}
+
+/* -------- Global defaults ------------------------------------------------ */
+
+html,
+body {
+  background: var(--color-mist);
+  color: var(--color-bark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* -------- Type scale — verbatim from the live CSS bundle ----------------
+   Only the mobile variants of h1/h2 ship in the live common bundle;
+   text-h1 and text-h2 at desktop are defined per-page in their repo.
+   Use text-h3 / lg:text-h3 for most hero headings — it's the stable one.
+   ------------------------------------------------------------------------- */
+
+@layer components {
+  .text-h1-mobile {
+    letter-spacing: -0.05em;
+    font-size: 88px;
+    line-height: 80%;
+  }
+  .text-h2-mobile {
+    letter-spacing: -0.05em;
+    font-size: 50px;
+    line-height: 80%;
+  }
+  .text-h3 {
+    letter-spacing: -0.04em;
+    font-size: 64px;
+    line-height: 90%;
+  }
+  .text-h3-mobile {
+    letter-spacing: -0.04em;
+    font-size: 48px;
+    line-height: 90%;
+  }
+  .text-paragraphs {
+    letter-spacing: -0.02em;
+    font-size: 24px;
+    line-height: 120%;
+  }
+  .text-paragraphs-mobile {
+    letter-spacing: -0.02em;
+    font-size: 20px;
+    line-height: 120%;
+  }
+  .text-accents {
+    letter-spacing: -0.06em;
+    font-size: 14px;
+    line-height: 130%;
+  }
+}
+
+/* -------- Grid-lines helper ---------------------------------------------
+   A pseudo-element that draws four 0.5px vertical rules across the element
+   (at --edge, 33.33%, 66.67%, and calc(100% - --edge)). Mobile collapses
+   to just the two outer rules. Matches their breakpoint of 900/901px.
+
+   Usage:
+     <section class="grid-lines relative">
+   Variants:
+     .grid-lines--no-left-inner    — suppress the 33% line
+     .grid-lines--no-right-inner   — suppress the 66% line
+   Override colour per-section with inline `style="--grid-line-color: …"`.
+   ------------------------------------------------------------------------- */
+
+.grid-lines {
+  --grid-line-color: #463c2e4d; /* bark @ 30% */
+  --inner: 33.333%;
+}
+
+.grid-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--edge) 0 / 0.5px 100% no-repeat,
+    linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+    linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--inner) 0 / 0.5px 100% no-repeat,
+    linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--inner)) 0 / 0.5px 100% no-repeat;
+}
+
+/* Below Tailwind's lg breakpoint the consuming grids are single-column,
+   so the 33% / 66% inner rails would draw column dividers across content
+   that has already wrapped. Drop to outer-only here so the rails appear
+   only when the grid is actually multi-column. */
+@media (max-width: 1023px) {
+  .grid-lines::before {
+    background:
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--edge-mobile) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--edge-mobile)) 0 / 0.5px 100% no-repeat;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-lines--no-left-inner::before {
+    background:
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--edge) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--inner)) 0 / 0.5px 100% no-repeat !important;
+  }
+  .grid-lines--no-right-inner::before {
+    background:
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--edge) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--inner) 0 / 0.5px 100% no-repeat !important;
+  }
+  .grid-lines--outer-only::before {
+    background:
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) var(--edge) 0 / 0.5px 100% no-repeat,
+      linear-gradient(var(--grid-line-color), var(--grid-line-color)) calc(100% - var(--edge)) 0 / 0.5px 100% no-repeat !important;
+  }
+}

@@ -1,0 +1,25 @@
+---
+/*
+  Project page — mounts the React island inside the BA project shell.
+
+  Mirrors exactly:
+    https://buildaustralia.com/projects/what-can-australia-build
+
+  The body is a single React island mounted with `client:only="react"`,
+  which matches ProductExplorerCanvas on the live site. The component
+  owns everything inside this slot — grid view, detail view, scene
+  controls, the 3D canvas. ProjectLayout deliberately omits the BA
+  site header / footer so they can be added by the live site at
+  integration time.
+*/
+
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import ResourceWealthCanvas from "../../components/ResourceWealthCanvas";
+---
+
+<ProjectLayout
+  title="Resource Wealth: Making Our Own Luck"
+  description="Australia leads the world on reserves in more resources than almost any other country. For many of them, we extract only a fraction of what peers extract from far smaller endowments. This is the cost of that gap, deposit by deposit."
+>
+  <ResourceWealthCanvas client:only="react" />
+</ProjectLayout>
